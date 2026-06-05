@@ -1,0 +1,41 @@
+﻿@model TradeVerse.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "حذف المستخدم";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4" dir="rtl">
+    <h1 class="display-6 mb-4 text-danger">@ViewData["Title"]</h1>
+
+    <div class="alert alert-danger">
+        <h4 class="alert-heading">هل أنت متأكد؟</h4>
+        <p>أنت على وشك حذف المستخدم "<strong>@Model.FirstName @Model.LastName</strong>" بشكل نهائي. سيتم حذف جميع البيانات المرتبطة به (مثل الطلبات، المنتجات، المراجعات). لا يمكن التراجع عن هذا الإجراء.</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h5 class="mb-3">تفاصيل المستخدم:</h5>
+        <dl class="row">
+            <dt class="col-sm-3">الاسم الكامل</dt>
+            <dd class="col-sm-9">@Model.FirstName @Model.LastName</dd>
+
+            <dt class="col-sm-3">البريد الإلكتروني</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3">نوع الحساب</dt>
+            <dd class="col-sm-9">@Model.UserType</dd>
+        </dl>
+
+        <form asp-action="DeleteUser">
+            <input type="hidden" asp-for="Id" />
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-user-slash me-2"></i> نعم، قم بالحذف
+                </button>
+                <a asp-action="ManageUsers" class="btn btn-secondary">
+                    <i class="fas fa-times me-2"></i> لا، تراجع
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

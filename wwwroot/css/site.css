@@ -1,0 +1,209 @@
+/* =================================================================
+   TradeVerse - Custom RTL Stylesheet
+   ================================================================= */
+
+/* --- 1. Global & Typography --- */
+body {
+    font-family: 'Cairo', sans-serif; /* تم تعيين خط القاهرة */
+    background-color: #f9f9f9; /* لون الخلفية العام */
+    color: #343a40; /* لون النص العام */
+}
+
+/* --- 2. Layout & Header --- */
+.navbar {
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #0D253F !important;
+}
+
+    .navbar-brand i {
+        color: #01B4E4;
+    }
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+
+    .nav-link:hover, .nav-item.active .nav-link {
+        color: #01B4E4 !important;
+    }
+
+/* --- 3. Buttons & Forms --- */
+.btn {
+    font-weight: 500;
+    border-radius: 0.3rem;
+    padding: 0.6rem 1.2rem;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: #0D253F;
+    border-color: #0D253F;
+}
+
+    .btn-primary:hover {
+        background-color: #01B4E4;
+        border-color: #01B4E4;
+    }
+
+.form-control, .form-select {
+    border-radius: 0.3rem;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: #01B4E4;
+        box-shadow: 0 0 0 0.2rem rgba(1, 180, 228, 0.25);
+    }
+
+/* --- 4. Custom Cards for Products (RTL) --- */
+.product-card {
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    margin-bottom: 2rem;
+    text-align: right;
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+
+.product-card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.product-card-body {
+    padding: 1.25rem;
+}
+
+.product-card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #0D253F;
+    margin-bottom: 0.5rem;
+}
+
+.product-card-category {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 1rem;
+    background-color: #e9ecef;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.product-card-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #01B4E4;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+/* --- 5. Footer --- */
+.footer {
+    background-color: #FFFFFF;
+    padding: 1rem 0;
+}
+
+
+/* --- 6. Hero Section --- */
+.hero-section {
+    background: linear-gradient(to right, #0D253F, #01B4E4);
+    color: white;
+    padding: 6rem 0;
+    text-align: center;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+}
+
+.hero-section p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* --- 7. Feature Icons --- */
+.feature-icon {
+    font-size: 3rem;
+    color: #01B4E4;
+    margin-bottom: 1.5rem;
+}
+
+.feature-box {
+    padding: 2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* --- 8. Dashboard --- */
+.dashboard-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+.dashboard-card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #0D253F;
+}
+
+.dashboard-card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #01B4E4;
+}
+/* ================================================== */
+/* ===        كود تصميم النجوم التفاعلية           === */
+/* ================================================== */
+
+.rating-stars {
+    display: inline-block;
+    direction: rtl; /* يجعل النجوم تملأ من اليمين إلى اليسار */
+    border: none;
+    font-size: 2rem; /* حجم النجوم */
+}
+
+    .rating-stars input {
+        display: none; /* إخفاء أزرار الراديو الأصلية */
+    }
+
+    .rating-stars label {
+        color: #ddd; /* لون النجمة الفارغة */
+        float: right; /* لترتيب النجوم من اليمين لليسار */
+        padding: 0 5px;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+        /* عند مرور الماوس فوق النجوم */
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label {
+            color: #ffc107; /* لون النجمة عند مرور الماوس */
+        }
+
+    /* النجمة المحددة والنجوم التي قبلها */
+    .rating-stars input:checked ~ label {
+        color: #ffc107; /* لون النجمة الممتلئة */
+    }

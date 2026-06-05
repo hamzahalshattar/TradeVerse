@@ -1,0 +1,27 @@
+﻿@model TradeVerse.Models.Category
+
+@{
+    ViewData["Title"] = "تفاصيل الفئة";
+}
+
+<div dir="rtl">
+    <h1 class="mb-4">تفاصيل الفئة</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="dashboard-card">
+                <h4 class="dashboard-card-title">معلومات الفئة</h4>
+                <hr />
+                <dl class="row">
+                    <dt class="col-sm-4">اسم الفئة</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Name)</dd>
+                </dl>
+                <hr />
+                <div class="mt-4">
+                    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">تعديل</a>
+                    <a asp-action="Index" class="btn btn-secondary">العودة إلى القائمة</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

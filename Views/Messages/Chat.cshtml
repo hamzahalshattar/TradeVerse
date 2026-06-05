@@ -1,0 +1,50 @@
+﻿@model TradeVerse.Models.Conversation
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = Model.Subject;
+    var currentUserId = UserManager.GetUserId(User);
+    var otherUser = Model.InitiatorId == currentUserId ? Model.Receiver : Model.Initiator;
+}
+
+<div class="d-flex flex-column h-100">
+    <!-- Chat Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="mb-0">@otherUser.FirstName @otherUser.LastName</h4>
+            <p class="text-muted mb-0">@Model.Subject</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-right me-2"></i> العودة للرسائل
+        </a>
+    </div>
+
+    <!-- Chat Body -->
+    <div class="dashboard-card flex-grow-1 p-3 mb-3" style="overflow-y: auto; max-height: 60vh;">
+        @foreach (var message in Model.Messages)
+        {
+            var isCurrentUser = message.SenderId == currentUserId;
+            <div class="d-flex @(isCurrentUser ? "justify-content-end" : "justify-content-start") mb-3">
+                <div class="p-3 rounded shadow-sm @(isCurrentUser ? "bg-primary text-white" : "bg-light")" style="max-width: 70%;">
+                    <p class="mb-1">@message.Content</p>
+                    <small class="d-block text-end @(isCurrentUser ? "text-white-50" : "text-muted")">@message.Timestamp.ToString("hh:mm tt")</small>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Chat Footer (Send Message Form) -->
+    <div class="dashboard-card p-2">
+        <form asp-action="SendMessage" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="conversationId" value="@Model.Id" />
+            <div class="input-group">
+                <input type="text" name="content" class="form-control form-control-lg border-0" placeholder="اكتب رسالتك هنا..." autocomplete="off" autofocus>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> إرسال
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

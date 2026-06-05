@@ -1,0 +1,91 @@
+﻿@model TradeVerse.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "لوحة التحكم";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="display-6">@ViewData["Title"]</h1>
+    <i class="fas fa-tachometer-alt fa-2x text-primary"></i>
+</div>
+
+<!-- بطاقات الإحصائيات الرئيسية -->
+<div class="row">
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="dashboard-card d-flex align-items-center p-3">
+            <i class="fas fa-dollar-sign fa-3x text-success ms-4"></i>
+            <div>
+                <div class="text-muted">إجمالي الإيرادات</div>
+                <div class="fs-4 fw-bold">@Model.TotalRevenue.ToString("C")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="dashboard-card d-flex align-items-center p-3">
+            <i class="fas fa-box-open fa-3x text-info ms-4"></i>
+            <div>
+                <div class="text-muted">إجمالي الطلبات</div>
+                <div class="fs-4 fw-bold">@Model.TotalOrders</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="dashboard-card d-flex align-items-center p-3">
+            <i class="fas fa-chart-line fa-3x text-primary ms-4"></i>
+            <div>
+                <div class="text-muted">المنتجات المباعة</div>
+                <div class="fs-4 fw-bold">@Model.TotalProductsSold</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="dashboard-card d-flex align-items-center p-3">
+            <i class="fas fa-star fa-3x text-warning ms-4"></i>
+            <div>
+                <div class="text-muted">متوسط التقييم</div>
+                <div class="fs-4 fw-bold">@Model.AverageRating.ToString("0.0") / 5</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- الرسوم البيانية -->
+<div class="row mt-2">
+    <div class="col-12">
+        <div class="dashboard-card">
+            <h4 class="dashboard-card-title">أكثر 5 منتجات مبيعاً</h4>
+            <hr>
+            @if (Model.TopSellingProducts != null && Model.TopSellingProducts.Any())
+            {
+                // --- التصحيح الرئيسي هنا: إضافة حاوي بارتفاع محدد ---
+                <div style="position: relative; height: 350px;">
+                    <canvas id="topProductsChart"></canvas>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-4">
+                    <p class="lead text-muted">لا توجد بيانات مبيعات كافية لعرض الرسم البياني.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- 1. تضمين مكتبة Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- 2. تضمين ملف الجافاسكريبت المخصص -->
+    <script src="~/js/dashboard-charts.js" asp-append-version="true"></script>
+
+    <!-- 3. استدعاء الدالة وتمرير البيانات من النموذج -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function ( ) {
+            const productData = @Html.Raw(Json.Serialize(Model.TopSellingProducts));
+            if (productData && productData.length > 0) {
+                initializeTopProductsChart(productData);
+            }
+        });
+    </script>
+}

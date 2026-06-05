@@ -1,0 +1,34 @@
+﻿@model TradeVerse.Models.Category
+
+@{
+    ViewData["Title"] = "حذف الفئة";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // <-- تم التصحيح
+}
+
+<div class="container mt-4" dir="rtl">
+    <h1 class="display-6 mb-4 text-danger">@ViewData["Title"]</h1>
+
+    <div class="alert alert-danger">
+        <h4 class="alert-heading">هل أنت متأكد؟</h4>
+        <p>أنت على وشك حذف الفئة "<strong>@Model.Name</strong>" بشكل نهائي. لا يمكن التراجع عن هذا الإجراء.</p>
+    </div>
+
+    <div class="dashboard-card">
+        <dl class="row">
+            <dt class="col-sm-2">اسم الفئة</dt>
+            <dd class="col-sm-10">@Html.DisplayFor(model => model.Name)</dd>
+        </dl>
+
+        <form asp-action="DeleteCategory">
+            <input type="hidden" asp-for="Id" />
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash-alt me-2"></i> نعم، قم بالحذف
+                </button>
+                <a asp-action="ManageCategories" class="btn btn-secondary">
+                    <i class="fas fa-times me-2"></i> لا، تراجع
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

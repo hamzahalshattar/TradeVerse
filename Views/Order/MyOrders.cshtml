@@ -1,0 +1,85 @@
+﻿@model IEnumerable<TradeVerse.Models.Order>
+
+@{
+    ViewData["Title"] = "طلباتي";
+}
+
+<div dir="rtl">
+    <div class="container my-5">
+        <!-- عنوان الصفحة -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="display-5">@ViewData["Title"]</h1>
+            <i class="fas fa-receipt feature-icon"></i>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="accordion" id="ordersAccordion">
+                @foreach (var order in Model)
+                {
+                    <div class="accordion-item dashboard-card mb-3">
+                        <h2 class="accordion-header" id="heading-@order.Id">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-@order.Id" aria-expanded="false" aria-controls="collapse-@order.Id">
+                                <div class="d-flex flex-wrap justify-content-between w-100 pe-4">
+                                    <span class="me-3"><strong>رقم الطلب:</strong> #@order.Id</span>
+                                    <span class="me-3"><strong>التاريخ:</strong> @order.OrderDate.ToString("dd MMMM yyyy")</span>
+                                    <span class="me-3"><strong>الإجمالي:</strong> <span class="fw-bold" style="color: #01B4E4;">@order.OrderTotal.ToString("C")</span></span>
+                                    <span><strong>الحالة:</strong> <span class="badge bg-success">@order.Status</span></span>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="collapse-@order.Id" class="accordion-collapse collapse" aria-labelledby="heading-@order.Id" data-bs-parent="#ordersAccordion">
+                            <div class="accordion-body border-top">
+                                <h5>تفاصيل المنتجات:</h5>
+                                <table class="table table-sm table-borderless mt-3">
+                                    <thead>
+                                        <tr>
+                                            <th>المنتج</th>
+                                            <th class="text-center">الكمية</th>
+                                            <th>السعر</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var detail in order.OrderDetails)
+                                        {
+                                            <tr>
+                                                <td>@(detail.Product?.Name ?? "منتج غير متوفر")</td>
+                                                <td class="text-center">@detail.Quantity</td>
+                                                <td>@detail.Price.ToString("C")</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                                <div class="text-end mt-3">
+                                    <a asp-action="OrderDetails" asp-route-id="@order.Id" class="btn btn-sm btn-outline-primary">عرض الفاتورة والتفاصيل الكاملة</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="dashboard-card text-center py-5">
+                <i class="feature-icon fas fa-receipt"></i>
+                <h2 class="mt-3">ليس لديك أي طلبات بعد</h2>
+                <p class="lead text-muted">ابدأ رحلتك في التسوق العالمي الآن!</p>
+                <a asp-controller="Marketplace" asp-action="Index" class="btn btn-primary mt-3">تصفح السوق</a>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .accordion-button:not(.collapsed) {
+        background-color: #f8f9fa;
+        color: #0D253F;
+        box-shadow: none;
+    }
+
+    .accordion-button:focus {
+        box-shadow: none;
+        border-color: rgba(0,0,0,.125);
+    }
+</style>

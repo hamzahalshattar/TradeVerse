@@ -1,0 +1,55 @@
+﻿@model TradeVerse.Models.Product
+
+@{
+    ViewData["Title"] = "تفاصيل المنتج: " + Model.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6">@ViewData["Title"]</h1>
+        <a asp-action="ManageProducts" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i> العودة لإدارة المنتجات
+        </a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="row">
+            <div class="col-md-4">
+                <img src="~/@(Model.ImageUrl ?? "/images/products/default-product.png")" class="img-fluid rounded" alt="@Model.Name">
+            </div>
+            <div class="col-md-8">
+                <h3 class="mb-3">@Model.Name</h3>
+                <hr>
+                <dl class="row">
+                    <dt class="col-sm-3">رقم المنتج</dt>
+                    <dd class="col-sm-9">@Model.Id</dd>
+
+                    <dt class="col-sm-3">الوصف</dt>
+                    <dd class="col-sm-9">@Model.Description</dd>
+
+                    <dt class="col-sm-3">السعر</dt>
+                    <dd class="col-sm-9 fs-5 fw-bold text-success">@Model.Price.ToString("C")</dd>
+
+                    <dt class="col-sm-3">الفئة</dt>
+                    <dd class="col-sm-9">@Model.Category.Name</dd>
+
+                    <dt class="col-sm-3">المصدر</dt>
+                    <dd class="col-sm-9">@Model.Exporter.FirstName @Model.Exporter.LastName</dd>
+
+                    <dt class="col-sm-3">الحالة</dt>
+                    <dd class="col-sm-9">
+                        @if (Model.IsAvailable)
+                        {
+                            <span class="badge bg-success">متاح</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">غير متاح</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>

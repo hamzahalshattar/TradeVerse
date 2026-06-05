@@ -1,0 +1,59 @@
+﻿@model IEnumerable<TradeVerse.Models.Conversation>
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "صندوق الوارد";
+    var currentUserId = UserManager.GetUserId(User);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="display-6">@ViewData["Title"]</h1>
+    <i class="fas fa-inbox fa-2x text-primary"></i>
+</div>
+
+<div class="dashboard-card p-0">
+    <div class="list-group list-group-flush">
+        @if (Model.Any())
+        {
+            @foreach (var conversation in Model)
+            {
+                var otherUser = conversation.InitiatorId == currentUserId ? conversation.Receiver : conversation.Initiator;
+                var lastMessage = conversation.Messages.OrderByDescending(m => m.Timestamp).FirstOrDefault();
+                var unreadCount = conversation.Messages.Count(m => !m.IsRead && m.SenderId != currentUserId);
+
+                <a asp-action="Chat" asp-route-id="@conversation.Id" class="list-group-item list-group-item-action p-3">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">@otherUser.FirstName @otherUser.LastName</h5>
+                        <small class="text-muted">@lastMessage?.Timestamp.ToString("MMM dd, hh:mm tt")</small>
+                    </div>
+                    <p class="mb-1 text-muted">@conversation.Subject</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-truncate" style="max-width: 80%;">
+                            @if (lastMessage != null)
+                            {
+                                @(lastMessage.SenderId == currentUserId ? "أنت: " : "") @lastMessage.Content
+                            }
+                            else
+                            {
+                                @("لا توجد رسائل بعد.")
+                            }
+                        </small>
+                        @if (unreadCount > 0)
+                        {
+                            <span class="badge bg-primary rounded-pill">@unreadCount</span>
+                        }
+                    </div>
+                </a>
+            }
+        }
+        else
+        {
+            <div class="text-center p-5">
+                <i class="feature-icon fas fa-comments"></i>
+                <h3 class="mt-3">لا توجد محادثات لديك</h3>
+                <p class="lead text-muted">ابدأ محادثة مع بائع من خلال صفحة تفاصيل المنتج.</p>
+            </div>
+        }
+    </div>
+</div>

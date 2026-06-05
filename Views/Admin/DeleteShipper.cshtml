@@ -1,0 +1,32 @@
+﻿@model TradeVerse.Models.ShippingCompany
+
+@{
+    ViewData["Title"] = "تأكيد حذف شركة الشحن";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4" dir="rtl">
+    <h1 class="display-6 text-danger">@ViewData["Title"]</h1>
+    <hr />
+    <h3 class="fw-normal">هل أنت متأكد أنك تريد حذف شركة الشحن التالية؟</h3>
+
+    <div class="dashboard-card my-4">
+        <dl class="row">
+            <dt class="col-sm-3">اسم الشركة</dt>
+            <dd class="col-sm-9">@Model.CompanyName</dd>
+            <dt class="col-sm-3">البريد الإلكتروني للمسؤول</dt>
+            <dd class="col-sm-9">@Model.User.Email</dd>
+        </dl>
+    </div>
+
+    <!-- === التعديل هنا === -->
+    <form asp-action="DeleteShipper" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">
+            <i class="fas fa-trash-alt me-2"></i> نعم، قم بالحذف
+        </button>
+        <a asp-action="ManageShippers" class="btn btn-secondary">
+            <i class="fas fa-times me-2"></i> إلغاء
+        </a>
+    </form>
+</div>

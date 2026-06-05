@@ -1,0 +1,83 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "تسجيل الدخول";
+}
+
+<div dir="rtl">
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="dashboard-card p-4">
+                    <div class="text-center mb-4">
+                        <h1 class="dashboard-card-title" style="font-size: 2rem;">@ViewData["Title"]</h1>
+                        <p class="text-muted">أهلاً بعودتك! قم بتسجيل الدخول للمتابعة.</p>
+                    </div>
+
+                    <section>
+                        <form id="account" method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger text-right mb-3" role="alert"></div>
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                                <label asp-for="Input.Email" class="form-label">البريد الإلكتروني</label>
+                                <span asp-validation-for="Input.Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
+                                <label asp-for="Input.Password" class="form-label">كلمة المرور</label>
+                                <span asp-validation-for="Input.Password" class="text-danger"></span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" asp-for="Input.RememberMe" />
+                                    <label asp-for="Input.RememberMe" class="form-label">
+                                        @Html.DisplayNameFor(m => m.Input.RememberMe)
+                                    </label>
+                                </div>
+                                <a id="forgot-password" asp-page="./ForgotPassword">هل نسيت كلمة المرور؟</a>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button id="login-submit" type="submit" class="btn btn-primary btn-lg">تسجيل الدخول</button>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <p class="text-muted">
+                                    ليس لديك حساب؟ <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">إنشاء حساب جديد</a>
+                                </p>
+                            </div>
+                        </form>
+                    </section>
+
+                    @if (Model.ExternalLogins?.Count > 0)
+                    {
+                        <div class="text-center my-3">
+                            <hr>
+                            <span class="text-muted bg-white px-2 position-relative" style="top: -23px;">أو</span>
+                        </div>
+                        <section>
+                            <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                                <div class="d-grid gap-2">
+                                    @foreach (var provider in Model.ExternalLogins!)
+                                    {
+                                        <button type="submit" class="btn btn-outline-secondary" name="provider" value="@provider.Name" title="تسجيل الدخول باستخدام حساب @provider.DisplayName">
+                                            <i class="fab fa-@(provider.Name.ToLower()) me-2"></i> تسجيل الدخول عبر @provider.DisplayName
+                                        </button>
+                                    }
+                                </div>
+                            </form>
+                        </section>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

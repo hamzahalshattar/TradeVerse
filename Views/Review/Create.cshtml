@@ -1,0 +1,53 @@
+@model TradeVerse.Models.Review
+
+@{
+    ViewData["Title"] = "كتابة تقييم جديد";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="dashboard-card text-center">
+            <h1 class="display-6 mb-3">@ViewData["Title"]</h1>
+            <p class="lead text-muted">للمنتج "@Model.Product.Name"</p>
+            <hr />
+
+            <form asp-action="Create" method="post">
+                <input type="hidden" asp-for="ProductId" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="mb-4">
+                    <label class="form-label fs-5">تقييمك للمنتج:</label>
+                    <div class="rating-stars">
+                        <input type="radio" id="star-5" name="Rating" value="5" required /><label for="star-5" class="fas fa-star"></label>
+                        <input type="radio" id="star-4" name="Rating" value="4" /><label for="star-4" class="fas fa-star"></label>
+                        <input type="radio" id="star-3" name="Rating" value="3" /><label for="star-3" class="fas fa-star"></label>
+                        <input type="radio" id="star-2" name="Rating" value="2" /><label for="star-2" class="fas fa-star"></label>
+                        <input type="radio" id="star-1" name="Rating" value="1" /><label for="star-1" class="fas fa-star"></label>
+                    </div>
+                    <span asp-validation-for="Rating" class="text-danger d-block mt-2"></span>
+                </div>
+
+                <div class="form-floating mb-4">
+                    <textarea asp-for="Comment" class="form-control" placeholder="شاركنا رأيك في المنتج..." style="height: 120px"></textarea>
+                    <label asp-for="Comment">شاركنا رأيك في المنتج... (اختياري)</label>
+                    <span asp-validation-for="Comment" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-2"></i> إرسال التقييم
+                    </button>
+                    <a asp-controller="Marketplace" asp-action="Details" asp-route-id="@Model.ProductId" class="btn btn-outline-secondary">
+                        <i class="fas fa-times me-2"></i> إلغاء
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

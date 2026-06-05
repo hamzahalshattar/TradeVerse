@@ -1,0 +1,82 @@
+﻿@model TradeVerse.Models.Order
+
+@{
+    ViewData["Title"] = "تفاصيل الطلب #" + Model.Id;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6">@ViewData["Title"]</h1>
+        <a asp-action="ManageOrders" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i> العودة لإدارة الطلبات
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <div class="dashboard-card">
+                <h5 class="dashboard-card-title mb-3">ملخص الطلب</h5>
+                <hr>
+                <dl class="row">
+                    <dt class="col-sm-3">رقم الطلب</dt>
+                    <dd class="col-sm-9">@Model.Id</dd>
+                    <dt class="col-sm-3">تاريخ الطلب</dt>
+                    <dd class="col-sm-9">@Model.OrderDate.ToString("g")</dd>
+                    <dt class="col-sm-3">اسم العميل</dt>
+                    <dd class="col-sm-9">@Model.Importer.FirstName @Model.Importer.LastName</dd>
+                    <dt class="col-sm-3">بريد العميل</dt>
+                    <dd class="col-sm-9">@Model.Importer.Email</dd>
+                    <dt class="col-sm-3">حالة الطلب</dt>
+                    <dd class="col-sm-9"><span class="badge bg-@GetStatusBadgeClass(Model.Status)">@Model.Status.ToString()</span></dd>
+                    <dt class="col-sm-3">إجمالي الطلب</dt>
+                    <dd class="col-sm-9 fw-bold fs-5 text-success">@Model.OrderTotal.ToString("C")</dd>
+                </dl>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="dashboard-card">
+                <h5 class="dashboard-card-title mb-3">المنتجات في هذا الطلب</h5>
+                <hr>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>المنتج</th>
+                                <th class="text-center">الكمية</th>
+                                <th class="text-center">سعر الوحدة</th>
+                                <th class="text-end">الإجمالي الفرعي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.OrderDetails)
+                            {
+                                <tr>
+                                    <td>@item.Product.Name</td>
+                                    <td class="text-center">@item.Quantity</td>
+                                    <td class="text-center">@item.Price.ToString("C")</td>
+                                    <td class="text-end">@((item.Quantity * item.Price).ToString("C"))</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    string GetStatusBadgeClass(OrderStatus status)
+    {
+        return status switch
+        {
+            OrderStatus.Pending => "secondary",
+            OrderStatus.Processing => "primary",
+            OrderStatus.Shipped => "info",
+            OrderStatus.Delivered => "success",
+            OrderStatus.Cancelled => "danger",
+            _ => "dark"
+        };
+    }
+}

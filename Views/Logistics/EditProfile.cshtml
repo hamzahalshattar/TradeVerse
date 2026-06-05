@@ -1,0 +1,56 @@
+﻿@model TradeVerse.Models.ShippingCompany
+
+@{
+    ViewData["Title"] = "تعديل ملف الشحن";
+}
+
+<div class="container mt-5" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="dashboard-card">
+                <h1 class="dashboard-card-title">@ViewData["Title"]</h1>
+                <p class="text-muted">قم بتحديث معلومات شركة الشحن الخاصة بك.</p>
+                <hr />
+
+                <form asp-action="EditProfile" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <!-- حقول مخفية للحفاظ على البيانات الأساسية -->
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="UserId" />
+                    <input type="hidden" asp-for="IsApproved" />
+                    <input type="hidden" asp-for="LogoUrl" />
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="CompanyName" class="form-control" placeholder="اسم الشركة" />
+                        <label asp-for="CompanyName">اسم الشركة</label>
+                        <span asp-validation-for="CompanyName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <textarea asp-for="ServicesDescription" class="form-control" placeholder="وصف الخدمات" style="height: 120px;"></textarea>
+                        <label asp-for="ServicesDescription">وصف الخدمات</label>
+                        <span asp-validation-for="ServicesDescription" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="CoveredRegions" class="form-control" placeholder="مثال: الرياض، جدة، المنطقة الشرقية" />
+                        <label asp-for="CoveredRegions">المناطق المغطاة للشحن</label>
+                        <span asp-validation-for="CoveredRegions" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a asp-action="MyProfile" class="btn btn-outline-secondary">إلغاء</a>
+                        <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

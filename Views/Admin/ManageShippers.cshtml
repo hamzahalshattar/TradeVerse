@@ -1,0 +1,82 @@
+﻿@model IEnumerable<TradeVerse.Models.ShippingCompany>
+
+@{
+    ViewData["Title"] = "إدارة الشركاء اللوجستيين";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6">@ViewData["Title"]</h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i> العودة للوحة التحكم
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <div class="dashboard-card">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr class="text-center">
+                            <th>اسم الشركة</th>
+                            <th>البريد الإلكتروني للمسؤول</th>
+                            <th>المناطق المغطاة</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var shipper in Model)
+                        {
+                            <tr class="text-center">
+                                <td>@shipper.CompanyName</td>
+                                <td>@shipper.User.Email</td>
+                                <td>@shipper.CoveredRegions</td>
+                                <td>
+                                    @if (shipper.IsApproved)
+                                    {
+                                        <span class="badge bg-success">موافق عليه</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">قيد المراجعة</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group">
+                                        @if (!shipper.IsApproved)
+                                        {
+                                            <form asp-action="ApproveShipper" asp-route-id="@shipper.Id" method="post" onsubmit="return confirm('هل أنت متأكد أنك تريد الموافقة على شركة الشحن هذه؟');">
+                                                <button type="submit" class="btn btn-sm btn-outline-success">
+                                                    <i class="fas fa-check"></i> موافقة
+                                                </button>
+                                            </form>
+                                        }
+                                        <a asp-action="DeleteShipper" asp-route-id="@shipper.Id" class="btn btn-sm btn-outline-danger ms-1">
+                                            <i class="fas fa-trash"></i> حذف
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-truck-loading fa-3x text-muted mb-3"></i>
+                <h4 class="mt-2">لا يوجد شركاء شحن لعرضهم</h4>
+                <p class="text-muted">لم تقم أي شركة شحن بالتسجيل بعد.</p>
+            </div>
+        }
+    </div>
+</div>

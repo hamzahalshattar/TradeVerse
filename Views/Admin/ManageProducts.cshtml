@@ -1,0 +1,83 @@
+﻿@model IEnumerable<TradeVerse.ViewModels.AdminProductViewModel>
+
+@{
+    ViewData["Title"] = "إدارة المنتجات";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6">@ViewData["Title"]</h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i> العودة للوحة التحكم
+        </a>
+    </div>
+
+    <!-- قسم البحث -->
+    <div class="dashboard-card mb-4">
+        <form asp-action="ManageProducts" method="get">
+            <div class="input-group">
+                <input type="text" name="SearchString" class="form-control" placeholder="ابحث عن منتج بالاسم..." value="@ViewData["CurrentFilter"]">
+                <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i> بحث</button>
+                <a asp-action="ManageProducts" class="btn btn-secondary"><i class="fas fa-eraser"></i> مسح</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- جدول المنتجات -->
+    <div class="dashboard-card">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr class="text-center">
+                            <th>المنتج</th>
+                            <th>السعر</th>
+                            <th>الفئة</th>
+                            <th>المصدر</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in Model)
+                        {
+                            <tr class="text-center">
+                                <td>@product.Name</td>
+                                <td>@product.Price.ToString("C")</td>
+                                <td>@product.CategoryName</td>
+                                <td>@product.ExporterName</td>
+                                <td>
+                                    @if (product.IsAvailable)
+                                    {
+                                        <span class="badge bg-success">متاح</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">غير متاح</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <!-- === التعديل هنا === -->
+                                        <a asp-action="ProductDetails" asp-route-id="@product.Id" class="btn btn-sm btn-outline-info">تفاصيل</a>
+                                        <a asp-action="DeleteProduct" asp-route-id="@product.Id" class="btn btn-sm btn-outline-danger">حذف</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                <h4 class="mt-2">لا توجد منتجات لعرضها</h4>
+                <p class="text-muted">قد يكون البحث الذي أجريته لا يتطابق مع أي منتجات.</p>
+            </div>
+        }
+    </div>
+</div>

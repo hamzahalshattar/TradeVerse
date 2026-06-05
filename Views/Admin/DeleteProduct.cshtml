@@ -1,0 +1,44 @@
+﻿@model TradeVerse.Models.Product
+
+@{
+    ViewData["Title"] = "حذف المنتج";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4" dir="rtl">
+    <h1 class="display-6 mb-4 text-danger">@ViewData["Title"]</h1>
+
+    <div class="alert alert-danger">
+        <h4 class="alert-heading">هل أنت متأكد؟</h4>
+        <p>أنت على وشك حذف المنتج "<strong>@Model.Name</strong>" بشكل نهائي. سيتم حذف جميع البيانات المرتبطة به (مثل المراجعات). لا يمكن التراجع عن هذا الإجراء.</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h5 class="mb-3">تفاصيل المنتج:</h5>
+        <dl class="row">
+            <dt class="col-sm-3">اسم المنتج</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3">السعر</dt>
+            <dd class="col-sm-9">@Model.Price.ToString("C")</dd>
+
+            <dt class="col-sm-3">الفئة</dt>
+            <dd class="col-sm-9">@Model.Category.Name</dd>
+
+            <dt class="col-sm-3">المصدر</dt>
+            <dd class="col-sm-9">@Model.Exporter.FirstName @Model.Exporter.LastName</dd>
+        </dl>
+
+        <form asp-action="DeleteProduct">
+            <input type="hidden" asp-for="Id" />
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash-alt me-2"></i> نعم، قم بالحذف
+                </button>
+                <a asp-action="ManageProducts" class="btn btn-secondary">
+                    <i class="fas fa-times me-2"></i> لا، تراجع
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

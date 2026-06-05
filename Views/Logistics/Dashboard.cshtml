@@ -1,0 +1,56 @@
+﻿@model TradeVerse.ViewModels.LogisticsDashboardViewModel
+@{
+    ViewData["Title"] = "لوحة تحكم الشحن";
+}
+
+<div class="container mt-4" dir="rtl">
+    <h1 class="display-6">مرحباً بك، @Model.CompanyName</h1>
+    <p class="lead text-muted">هنا يمكنك إدارة جميع عمليات الشحن الخاصة بك.</p>
+    <hr />
+
+    <div class="row g-4">
+        <!-- بطاقة الشحنات الجديدة -->
+        <div class="col-md-4">
+            <div class="dashboard-card text-center h-100 d-flex flex-column">
+                <div class="feature-icon bg-warning bg-gradient">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <h2 class="dashboard-card-value">@Model.PendingShipmentsCount</h2>
+                <h5 class="dashboard-card-title">شحنات جديدة</h5>
+                <p class="text-muted">طلبات جاهزة للاستلام والشحن.</p>
+                <a asp-action="PendingShipments" class="btn btn-warning mt-auto">عرض الطلبات الجديدة</a>
+            </div>
+        </div>
+
+        <!-- بطاقة الشحنات قيد التوصيل -->
+        <div class="col-md-4">
+            <div class="dashboard-card text-center h-100 d-flex flex-column">
+                <div class="feature-icon bg-info bg-gradient">
+                    <i class="fas fa-truck-loading"></i>
+                </div>
+                <h2 class="dashboard-card-value">@Model.InTransitShipmentsCount</h2>
+                <h5 class="dashboard-card-title">قيد التوصيل</h5>
+                <p class="text-muted">الطلبات التي تقوم بتوصيلها حالياً.</p>
+                <a asp-action="InTransitShipments" class="btn btn-info mt-auto">تتبع الشحنات</a>
+            </div>
+        </div>
+
+        <!-- بطاقة الشحنات المكتملة -->
+        <div class="col-md-4">
+            <div class="dashboard-card text-center h-100 d-flex flex-column">
+                <div class="feature-icon bg-success bg-gradient">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 class="dashboard-card-value">@Model.DeliveredShipmentsCount</h2>
+                <h5 class="dashboard-card-title">شحنات مكتملة</h5>
+                <p class="text-muted">سجل الشحنات التي تم توصيلها بنجاح.</p>
+
+                <!-- ================================================== -->
+                <!-- ===          *** التعديل الرئيسي هنا ***         === -->
+                <!-- ================================================== -->
+                <a asp-action="DeliveredShipments" class="btn btn-success mt-auto">عرض السجل</a>
+
+            </div>
+        </div>
+    </div>
+</div>

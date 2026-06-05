@@ -1,0 +1,130 @@
+﻿@model TradeVerse.Models.Order
+
+@{
+    ViewData["Title"] = $"تفاصيل الطلب #{Model.Id}";
+
+    // --- منطق الألوان الديناميكي ---
+    var statusBadgeClass = "bg-secondary"; // لون افتراضي
+    switch (Model.Status)
+    {
+        case OrderStatus.Processing:
+            statusBadgeClass = "bg-info text-dark";
+            break;
+        case OrderStatus.Shipped:
+            statusBadgeClass = "bg-warning text-dark";
+            break;
+        case OrderStatus.Delivered:
+            statusBadgeClass = "bg-success";
+            break;
+        case OrderStatus.Cancelled:
+            statusBadgeClass = "bg-danger";
+            break;
+    }
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="display-6">@ViewData["Title"]</h1>
+    <a asp-action="@(User.IsInRole("Exporter") ? "IncomingOrders" : "MyOrders")" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-right me-2"></i> العودة إلى قائمة الطلبات
+    </a>
+</div>
+
+<div class="row">
+    <!-- معلومات الطلب والمنتجات -->
+    <div class="col-lg-8">
+        <!-- ملخص الطلب -->
+        <div class="dashboard-card mb-4">
+            <h4 class="dashboard-card-title">ملخص الطلب</h4>
+            <hr />
+            <dl class="row mb-0">
+                <dt class="col-sm-3">تاريخ الطلب:</dt>
+                <dd class="col-sm-9">@Model.OrderDate.ToString("dd MMMM yyyy, hh:mm tt")</dd>
+
+                <dt class="col-sm-3">العميل:</dt>
+                <dd class="col-sm-9">@Model.Importer.FirstName @Model.Importer.LastName</dd>
+
+                <dt class="col-sm-3">البريد الإلكتروني:</dt>
+                <dd class="col-sm-9">@Model.Importer.Email</dd>
+
+                <dt class="col-sm-3">الحالة:</dt>
+                <dd class="col-sm-9"><span class="badge @statusBadgeClass fs-6">@Model.Status.ToString()</span></dd>
+            </dl>
+        </div>
+
+        <!-- المنتجات في الطلب -->
+        <div class="dashboard-card p-0">
+            <h4 class="dashboard-card-title p-3 mb-0">المنتجات المطلوبة</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="py-3 px-4">المنتج</th>
+                            <th class="py-3 px-4">السعر</th>
+                            <th class="text-center py-3 px-4">الكمية</th>
+                            <th class="text-end py-3 px-4">الإجمالي الفرعي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.OrderDetails)
+                        {
+                            <tr>
+                                <td class="px-4">
+                                    <div class="d-flex align-items-center">
+                                        <img src="~/@(item.Product?.ImageUrl ?? "images/products/default-product.png")" style="width: 50px; height: 50px; object-fit: cover;" class="rounded me-3" alt="@item.Product?.Name" />
+                                        <span>@(item.Product?.Name ?? "منتج محذوف")</span>
+                                    </div>
+                                </td>
+                                <td class="px-4">@item.Price.ToString("C")</td>
+                                <td class="text-center px-4">@item.Quantity</td>
+                                <td class="text-end px-4 fw-bold">@((item.Quantity * item.Price).ToString("C"))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- الإجراءات وملخص السعر -->
+    <div class="col-lg-4">
+        <div class="dashboard-card sticky-top" style="top: 20px;">
+            <h4 class="dashboard-card-title">إجمالي الفاتورة</h4>
+            <hr />
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5">المجموع النهائي</span>
+                <span class="dashboard-card-value">@Model.OrderTotal.ToString("C")</span>
+            </div>
+
+            @if (User.IsInRole("Exporter"))
+            {
+                <hr />
+                <h4 class="dashboard-card-title mt-4">تحديث حالة الطلب</h4>
+                <form asp-action="UpdateOrderStatus" method="post">
+                    <input type="hidden" name="orderId" value="@Model.Id" />
+                    <div class="form-group mb-3">
+                        <label for="status" class="form-label small">اختر الحالة الجديدة:</label>
+                        <select name="status" asp-for="Status" asp-items="Html.GetEnumSelectList<OrderStatus>()" class="form-select"></select>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sync-alt me-2"></i> تحديث الحالة
+                        </button>
+                    </div>
+                </form>
+            }
+
+            @if (User.IsInRole("Importer") && Model.Status == OrderStatus.Delivered)
+            {
+                <hr />
+                <h4 class="dashboard-card-title mt-4">تقييم المنتجات</h4>
+                <p class="text-muted small">ساعد الآخرين بتقييم المنتجات التي استلمتها.</p>
+                @foreach (var item in Model.OrderDetails)
+                {
+                    <a asp-controller="Review" asp-action="Create" asp-route-productId="@item.ProductId" class="btn btn-sm btn-outline-primary w-100 mb-2">
+                        كتابة مراجعة لـ @item.Product.Name
+                    </a>
+                }
+            }
+        </div>
+    </div>
+</div>

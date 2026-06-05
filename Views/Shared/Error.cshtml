@@ -1,0 +1,48 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "خطأ";
+}
+
+<div dir="rtl">
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                @if (Model.ShowRequestId)
+                {
+                    // --- عرض للمطورين فقط (Development Mode) ---
+                    <div class="dashboard-card text-start" style="direction: ltr;">
+                        <h1 class="text-danger"><i class="fas fa-bug me-2"></i> An Error Occurred</h1>
+                        <p class="lead">An error occurred while processing your request.</p>
+                        <hr />
+                        <p>
+                            <strong>Request ID:</strong> <code>@Model.RequestId</code>
+                        </p>
+                        <div class="alert alert-warning mt-4">
+                            <strong>Development Mode Enabled:</strong> Swapping to this environment displays detailed information. This should not be enabled for deployed applications as it can reveal sensitive information.
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    // --- عرض للمستخدم النهائي (Production Mode) ---
+                    <div class="dashboard-card text-center p-5">
+                        <i class="fas fa-exclamation-triangle feature-icon mb-4" style="font-size: 6rem; color: #dc3545;"></i>
+
+                        <h1 class="display-5" style="color: #0D253F;">حدث خطأ ما</h1>
+                        <p class="lead text-muted">نعتذر، لقد واجهنا مشكلة غير متوقعة.</p>
+
+                        <hr class="my-4">
+
+                        <p class="text-muted mt-3">
+                            فريقنا الفني قد تم إبلاغه بالمشكلة. يرجى المحاولة مرة أخرى لاحقاً أو العودة إلى الصفحة الرئيسية.
+                        </p>
+
+                        <div class="mt-4">
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">العودة إلى الصفحة الرئيسية</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

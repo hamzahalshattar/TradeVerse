@@ -1,0 +1,81 @@
+﻿@model IEnumerable<TradeVerse.ViewModels.UserViewModel>
+
+@{
+    ViewData["Title"] = "إدارة المستخدمين";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6">@ViewData["Title"]</h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i> العودة للوحة التحكم
+        </a>
+    </div>
+
+    <!-- قسم البحث -->
+    <div class="dashboard-card mb-4">
+        <form asp-action="ManageUsers" method="get">
+            <div class="input-group">
+                <input type="text" name="SearchString" class="form-control" placeholder="ابحث بالاسم أو البريد الإلكتروني..." value="@ViewData["CurrentFilter"]">
+                <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i> بحث</button>
+                <a asp-action="ManageUsers" class="btn btn-secondary"><i class="fas fa-eraser"></i> مسح</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- جدول المستخدمين -->
+    <div class="dashboard-card">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr class="text-center">
+                            <th>الاسم</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>نوع المستخدم</th>
+                            <th>الحساب مفعل</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr class="text-center">
+                                <td>@user.FirstName @user.LastName</td>
+                                <td>@user.Email</td>
+                                <td><span class="badge bg-info">@user.UserType</span></td>
+                                <td>
+                                    @if (user.IsEmailConfirmed)
+                                    {
+                                        <i class="fas fa-check-circle text-success"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-times-circle text-danger"></i>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <!-- === التعديل هنا === -->
+                                        <a asp-action="UserDetails" asp-route-id="@user.Id" class="btn btn-sm btn-outline-info">تفاصيل</a>
+                                        <a asp-action="DeleteUser" asp-route-id="@user.Id" class="btn btn-sm btn-outline-danger">حذف</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-users-slash fa-3x text-muted mb-3"></i>
+                <h4 class="mt-2">لا يوجد مستخدمون لعرضهم</h4>
+                <p class="text-muted">قد يكون البحث الذي أجريته لا يتطابق مع أي مستخدمين.</p>
+            </div>
+        }
+    </div>
+</div>

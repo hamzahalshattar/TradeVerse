@@ -1,0 +1,86 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using TradeVerse.Models
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <!-- أيقونة سلة المشتريات للمستورد -->
+    @if (User.IsInRole("Importer"))
+    {
+        <li class="nav-item">
+            <a class="nav-link position-relative" asp-controller="Cart" asp-action="Index" title="سلة المشتريات">
+                <i class="fas fa-shopping-cart fs-5"></i>
+                @* يمكنك إضافة عدد المنتجات هنا لاحقاً *@
+            </a>
+        </li>
+    }
+
+    <!-- أيقونة الرسائل لجميع المستخدمين -->
+    <li class="nav-item">
+        <a class="nav-link position-relative" asp-controller="Messages" asp-action="Index" title="الرسائل">
+            <i class="fas fa-envelope fs-5"></i>
+            @* يمكنك إضافة عدد الرسائل غير المقروءة هنا *@
+        </a>
+    </li>
+
+    <!-- قائمة منسدلة للمستخدم -->
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-user-circle fs-5 me-1"></i>
+            @UserManager.GetUserName(User)
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">ملفي الشخصي</a></li>
+
+            @if (User.IsInRole("Exporter"))
+            {
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header">أدوات المصدر</h6></li>
+                <li><a class="dropdown-item" asp-controller="Exporter" asp-action="Dashboard">لوحة التحكم</a></li>
+                <li><a class="dropdown-item" asp-controller="Products" asp-action="Index">منتجاتي</a></li>
+                <li><a class="dropdown-item" asp-controller="Order" asp-action="IncomingOrders">الطلبات الواردة</a></li>
+            }
+            @if (User.IsInRole("Importer"))
+            {
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" asp-controller="Order" asp-action="MyOrders">طلباتي</a></li>
+            }
+
+            <!-- ================================================== -->
+            <!-- ===          *** التعديل الرئيسي هنا ***         === -->
+            <!-- ================================================== -->
+            @if (User.IsInRole("Shipper"))
+            {
+                <li><hr class="dropdown-divider"></li>
+                <li><h6 class="dropdown-header">أدوات الشحن</h6></li>
+                <li><a class="dropdown-item" asp-controller="Logistics" asp-action="Dashboard">لوحة التحكم</a></li>
+                <li><a class="dropdown-item" asp-controller="Logistics" asp-action="MyProfile">ملف الشحن</a></li>
+            }
+            <!-- --- نهاية التعديل --- -->
+            @if (User.IsInRole("Admin"))
+            {
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" asp-controller="Admin" asp-action="Index">لوحة الإدارة</a></li>
+            }
+
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                    <button type="submit" class="dropdown-item"><i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج</button>
+                </form>
+            </li>
+        </ul>
+    </li>
+}
+else
+{
+    <!-- روابط تسجيل الدخول وإنشاء الحساب للزوار -->
+    <li class="nav-item">
+        <a class="btn btn-outline-primary me-2" asp-area="Identity" asp-page="/Account/Login">تسجيل الدخول</a>
+    </li>
+    <li class="nav-item">
+        <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Register">إنشاء حساب</a>
+    </li>
+}

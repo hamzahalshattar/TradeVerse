@@ -1,0 +1,20 @@
+﻿@model TradeVerse.Models.Product
+
+<div class="product-card">
+    <a asp-controller="Marketplace" asp-action="Details" asp-route-id="@Model.Id">
+        <img src="@Model.ImageUrl" class="product-card-img" alt="@Model.Name">
+    </a>
+    <div class="product-card-body">
+        <div class="d-flex justify-content-between align-items-start">
+            <span class="product-card-category">@Model.Category.Name</span>
+            <div class="product-card-price">@Model.Price.ToString("C")</div>
+        </div>
+        <h5 class="product-card-title mt-2">
+            <a asp-controller="Marketplace" asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none">@Model.Name</a>
+        </h5>
+        <p class="text-muted small">@Model.Description.Substring(0, Math.Min(Model.Description.Length, 70))...</p>
+    </div>
+    <div class="product-card-footer">
+        <a asp-controller="Marketplace" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary w-100">عرض التفاصيل</a>
+    </div>
+</div>

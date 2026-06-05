@@ -1,0 +1,54 @@
+﻿@model TradeVerse.Models.Review
+
+@{
+    ViewData["Title"] = "تعديل تقييمك";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="dashboard-card text-center">
+            <h1 class="display-6 mb-3">@ViewData["Title"]</h1>
+            <p class="lead text-muted">للمنتج "@Model.Product.Name"</p>
+            <hr />
+
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ProductId" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="mb-4">
+                    <label class="form-label fs-5">التقييم:</label>
+                    <div class="rating-stars">
+                        @for (int i = 5; i >= 1; i--)
+                        {
+                            <input type="radio" id="star-@i" name="Rating" value="@i" @(Model.Rating == i ? "checked" : "") required />
+                            <label for="star-@i" class="fas fa-star"></label>
+                        }
+                    </div>
+                    <span asp-validation-for="Rating" class="text-danger d-block mt-2"></span>
+                </div>
+
+                <div class="form-floating mb-4">
+                    <textarea asp-for="Comment" class="form-control" placeholder="اكتب تعليقك هنا..." style="height: 120px"></textarea>
+                    <label asp-for="Comment">اكتب تعليقك هنا...</label>
+                    <span asp-validation-for="Comment" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i> حفظ التعديلات
+                    </button>
+                    <a asp-controller="Marketplace" asp-action="Details" asp-route-id="@Model.ProductId" class="btn btn-outline-secondary">
+                        <i class="fas fa-times me-2"></i> إلغاء
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

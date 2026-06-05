@@ -1,0 +1,45 @@
+﻿@model IEnumerable<TradeVerse.Models.Category>
+
+@{
+    ViewData["Title"] = "إدارة الفئات";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // <-- تم التصحيح
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6">@ViewData["Title"]</h1>
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i> العودة للوحة التحكم
+        </a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="d-flex justify-content-end mb-3">
+            <a asp-action="CreateCategory" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i> إضافة فئة جديدة
+            </a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>اسم الفئة</th>
+                        <th class="text-end">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                            <td class="text-end">
+                                <a asp-action="EditCategory" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">تعديل</a>
+                                <a asp-action="DeleteCategory" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">حذف</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

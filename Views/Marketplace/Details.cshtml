@@ -1,0 +1,134 @@
+﻿@model TradeVerse.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+    var recommendedProducts = ViewBag.RecommendedProducts as List<Product> ?? new List<Product>();
+    var reviews = ViewBag.Reviews as List<Review> ?? new List<Review>();
+    var averageRating = (double)(ViewBag.AverageRating ?? 0.0);
+    var reviewsCount = (int)(ViewBag.ReviewsCount ?? 0);
+    var hasPurchased = (bool)(ViewBag.HasPurchased ?? false);
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="row">
+        <!-- Product Image -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm border-0">
+                <img src="~/@(Model.ImageUrl ?? "/images/products/default-product.png")" class="img-fluid rounded" alt="@Model.Name" style="max-height: 500px; width: 100%; object-fit: cover;">
+            </div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-lg-6">
+            <span class="badge bg-secondary mb-2 fs-6">@Model.Category.Name</span>
+            <h1 class="display-5 fw-bold">@Model.Name</h1>
+            <p class="lead text-muted">بواسطة: @Model.Exporter.FirstName @Model.Exporter.LastName</p>
+
+            <div class="d-flex align-items-center mb-3">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <i class="fa-star @(i <= averageRating ? "fas text-warning" : "far text-muted")"></i>
+                }
+                <span class="ms-2 text-muted">(@reviewsCount تقييمات)</span>
+            </div>
+
+            <h3 class="my-3" style="color: #01B4E4; font-weight: 700;">@Model.Price.ToString("C")</h3>
+
+            <p class="mb-4 fs-5">@Model.Description</p>
+
+            @if (User.IsInRole("Importer"))
+            {
+                <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <div class="d-flex">
+                        <input type="number" name="quantity" value="1" min="1" class="form-control me-2" style="max-width: 100px;">
+                        <button type="submit" class="btn btn-primary flex-grow-1">
+                            <i class="fas fa-shopping-cart me-2"></i> إضافة إلى السلة
+                        </button>
+                    </div>
+                </form>
+
+                <form asp-controller="Messages" asp-action="StartConversation" method="post" class="d-grid mt-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-outline-secondary">
+                        <i class="fas fa-comments me-2"></i> تواصل مع البائع
+                    </button>
+                </form>
+            }
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Reviews & Add Review Section -->
+    <div class="row">
+        <div class="col-md-7">
+            <h3 class="mb-4">تقييمات المنتج</h3>
+            @if (reviews.Any())
+            {
+                foreach (var review in reviews)
+                {
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0"><i class="fas fa-user-circle fa-2x text-muted"></i></div>
+                        <div class="ms-3 flex-grow-1">
+                            <div class="d-flex justify-content-between">
+                                <h5 class="mb-0">@review.Importer.FirstName</h5>
+                                <div>
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <i class="fa-star @(i <= review.Rating ? "fas text-warning" : "far")"></i>
+                                    }
+                                </div>
+                            </div>
+                            <small class="text-muted">@review.ReviewDate.ToShortDateString()</small>
+                            <p class="mt-2">@review.Comment</p>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-light text-center">لا توجد تقييمات لهذا المنتج حتى الآن.</div>
+            }
+        </div>
+        <div class="col-md-5">
+            @if (User.IsInRole("Importer") && hasPurchased)
+            {
+                <div class="card bg-light border-0 sticky-top" style="top: 20px;">
+                    <div class="card-body">
+                        <h4 class="card-title">أضف تقييمك</h4>
+                        <p class="text-muted">شاركنا رأيك في هذا المنتج لمساعدة الآخرين.</p>
+                        <a asp-controller="Review" asp-action="Create" asp-route-productId="@Model.Id" class="btn btn-primary w-100">
+                            <i class="fas fa-plus-circle me-2"></i> كتابة تقييم
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (recommendedProducts.Any())
+    {
+        <hr class="my-5">
+        <h3 class="text-center mb-4">منتجات قد تعجبك أيضاً</h3>
+        <div class="row">
+            @foreach (var recProduct in recommendedProducts)
+            {
+                <div class="col-md-4 col-lg-3">
+                    <div class="product-card">
+                        <a asp-action="Details" asp-route-id="@recProduct.Id">
+                            <img src="~/@(recProduct.ImageUrl ?? "/images/products/default-product.png")" class="product-card-img" alt="@recProduct.Name">
+                        </a>
+                        <div class="product-card-body">
+                            <h5 class="product-card-title">
+                                <a asp-action="Details" asp-route-id="@recProduct.Id" class="text-decoration-none">@recProduct.Name</a>
+                            </h5>
+                            <p class="product-card-price">@recProduct.Price.ToString("C")</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

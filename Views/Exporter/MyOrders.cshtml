@@ -1,0 +1,96 @@
+﻿@model IEnumerable<TradeVerse.Models.Order>
+
+@{
+    ViewData["Title"] = "طلباتي";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="display-6">@ViewData["Title"]</h1>
+    <i class="fas fa-file-invoice-dollar fa-2x text-primary"></i>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <div class="accordion" id="ordersAccordion">
+        @foreach (var order in Model)
+        {
+            // --- منطق الألوان الديناميكي ---
+            var statusBadgeClass = "bg-secondary"; // لون افتراضي
+            switch (order.Status)
+            {
+                case OrderStatus.Processing:
+                    statusBadgeClass = "bg-info text-dark";
+                    break;
+                case OrderStatus.Shipped:
+                    statusBadgeClass = "bg-warning text-dark";
+                    break;
+                case OrderStatus.Delivered:
+                    statusBadgeClass = "bg-success";
+                    break;
+                case OrderStatus.Cancelled:
+                    statusBadgeClass = "bg-danger";
+                    break;
+            }
+
+            <div class="accordion-item mb-3 shadow-sm">
+                <h2 class="accordion-header" id="heading-@order.Id">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-@order.Id" aria-expanded="false" aria-controls="collapse-@order.Id">
+                        <div class="d-flex flex-wrap justify-content-between w-100 me-3">
+                            <span class="me-3"><strong>طلب رقم:</strong> #@order.Id</span>
+                            <span class="me-3"><strong>التاريخ:</strong> @order.OrderDate.ToShortDateString()</span>
+                            <span class="me-3"><strong>الإجمالي:</strong> @order.OrderTotal.ToString("C")</span>
+                            <span><strong>الحالة:</strong> <span class="badge @statusBadgeClass">@order.Status</span></span>
+                        </div>
+                    </button>
+                </h2>
+                <div id="collapse-@order.Id" class="accordion-collapse collapse" aria-labelledby="heading-@order.Id" data-bs-parent="#ordersAccordion">
+                    <div class="accordion-body">
+                        <h5>تفاصيل الطلب</h5>
+                        @if (order.OrderDetails != null && order.OrderDetails.Any())
+                        {
+                            <table class="table table-sm table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>المنتج</th>
+                                        <th class="text-center">الكمية</th>
+                                        <th class="text-end">السعر</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var detail in order.OrderDetails)
+                                    {
+                                        <tr>
+                                            <td>@(detail.Product?.Name ?? "منتج غير متوفر")</td>
+                                            <td class="text-center">@detail.Quantity</td>
+                                            <td class="text-end">@detail.Price.ToString("C")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                        else
+                        {
+                            <p>لا توجد تفاصيل لهذا الطلب.</p>
+                        }
+                        <div class="text-end mt-3">
+                            <a asp-action="OrderDetails" asp-route-id="@order.Id" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-eye me-1"></i> عرض صفحة الطلب الكاملة
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="dashboard-card text-center py-5">
+        <i class="feature-icon fas fa-receipt"></i>
+        <h2 class="mt-3">ليس لديك أي طلبات بعد</h2>
+        <p class="lead text-muted">يمكنك تصفح السوق والبدء في التسوق. ستظهر طلباتك هنا.</p>
+        <a asp-controller="Marketplace" asp-action="Index" class="btn btn-primary mt-3">
+            <i class="fas fa-store me-2"></i> تصفح المنتجات
+        </a>
+    </div>
+}

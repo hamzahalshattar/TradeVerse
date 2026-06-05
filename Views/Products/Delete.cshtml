@@ -1,0 +1,50 @@
+﻿@model TradeVerse.Models.Product
+
+@{
+    ViewData["Title"] = "حذف المنتج";
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="dashboard-card text-center">
+                <h1 class="text-danger"><i class="fas fa-exclamation-triangle"></i> @ViewData["Title"]</h1>
+                <p class="lead mt-3">هل أنت متأكد أنك تريد حذف هذا المنتج بشكل نهائي؟</p>
+                <p class="text-muted">لا يمكن التراجع عن هذا الإجراء.</p>
+
+                <div class="card my-4 text-start">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                            {
+                                <img src="~/@Model.ImageUrl" class="img-fluid rounded-start" alt="@Model.Name" style="height: 100%; object-fit: cover;">
+                            }
+                            else
+                            {
+                                <img src="~/images/products/default-product.png" class="img-fluid rounded-start" alt="لا توجد صورة" style="height: 100%; object-fit: cover;">
+                            }
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">@Html.DisplayFor(model => model.Name)</h5>
+                                <p class="card-text"><small class="text-muted">@Html.DisplayFor(model => model.Category.Name)</small></p>
+                                <p class="card-text">@Html.DisplayFor(model => model.Description)</p>
+                                <p class="card-text fw-bold fs-4 text-primary">@Model.Price.ToString("C")</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="Delete" class="mt-4">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger btn-lg">
+                        <i class="fas fa-trash-alt me-2"></i> نعم، قم بالحذف
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-times me-2"></i> إلغاء
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

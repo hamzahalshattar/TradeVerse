@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "بوابتك للتجارة العالمية";
+}
+
+<!-- قسم الهيرو الرئيسي -->
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4">أهلاً بك في تريد فيرس</h1>
+        <p class="lead">بوابتك المتكاملة للتجارة العالمية</p>
+        <a class="btn btn-light btn-lg mt-3" asp-controller="Marketplace" asp-action="Index" role="button">
+            <i class="fas fa-store me-2"></i> استكشف السوق الآن
+        </a>
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <a class="btn btn-outline-light btn-lg mt-3 ms-2" asp-area="Identity" asp-page="/Account/Register" role="button">
+                <i class="fas fa-user-plus me-2"></i> انضم إلينا
+            </a>
+        }
+    </div>
+</div>
+
+<!-- قسم الميزات -->
+<div class="container my-5">
+    <!-- عنوان القسم -->
+    <div class="row text-center mb-5">
+        <div class="col-md-8 mx-auto">
+            <h2>منصة متكاملة للجميع</h2>
+            <p class="lead text-muted">سواء كنت مصدّراً، مستورداً، أو مقدماً للخدمات اللوجستية، تريد فيرس هي المكان الأمثل لك.</p>
+        </div>
+    </div>
+
+    <!-- بطاقات الميزات -->
+    <div class="row text-center">
+        <div class="col-lg-4">
+            <div class="feature-box">
+                <i class="fas fa-users feature-icon"></i>
+                <h3>للمصدرين</h3>
+                <p class="text-muted">اعرض منتجاتك لجمهور عالمي، قم بإدارة طلباتك، وحلل أداء مبيعاتك بكل سهولة.</p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="feature-box">
+                <i class="fas fa-shopping-cart feature-icon"></i>
+                <h3>للمستوردين</h3>
+                <p class="text-muted">اكتشف منتجات جديدة، تواصل مباشرة مع الموردين، وأدر مشترياتك بكفاءة عالية.</p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="feature-box">
+                <i class="fas fa-truck-fast feature-icon"></i>
+                <h3>لشركات الشحن</h3>
+                <p class="text-muted">قدّم خدماتك اللوجستية لشبكة واسعة من التجار ووسّع نطاق أعمالك في السوق.</p>
+            </div>
+        </div>
+    </div>
+</div>
